@@ -10,7 +10,7 @@
 # Usage:           ./update_dependency_versions.sh <path_to_Dockerfile> <path_to_requirements.txt>
 #
 # Requirements:
-#   - bash, awk, grep, jq, curl
+#   - bash, awk, grep, jq, curl, git (with the submodules initialised)
 #   - Dockerfile must contain specific marker comments for package installs:
 #       # BEGIN DEBIAN PACKAGES / # END DEBIAN PACKAGES
 #       # BEGIN UBUNTU PACKAGES / # END UBUNTU PACKAGES
@@ -28,6 +28,8 @@
 #       - Overwrites the original requirements.txt with the updated values
 #   - For pom.xml:
 #       - Runs `mvn versions:update-properties`
+#   - For the git submodules (.gitmodules):
+#       - Checks out each one at the latest release tag (X.Y.Z) of its remote, first, so the steps below use the new ai-sandbox
 #   - For ai-sandbox-configuration/Dockerfile:
 #       - Updates the JDK (`AS jdk`) and Maven (`AS maven`) source stage tags alongside the main Dockerfile
 #       - Updates the pinned versions in its Debian package block IN PLACE (the block's RUN shape is kept), resolved
@@ -89,6 +91,51 @@ update_requirements() {
         mv "${requirements}.tmp" "${requirements}"
         echo "✅ ${requirements#./} updated successfully with latest packages"
     done
+}
+
+# Moves every git submodule (.gitmodules) to the latest release tag (X.Y.Z) of its remote, leaving the new gitlink to be committed
+update_submodules() {
+    echo
+    echo "🔍 Fetching latest git submodule versions..."
+
+    local failed=0 path current latest
+    while read -r _ path; do
+        # An uninitialised submodule has no .git, and git -C would then act on this repository instead
+        if [[ ! -e "${path}/.git" ]]; then
+            echo "  ⚠️ ${path} is not initialised (git submodule update --init), skipping"
+            failed=1
+            continue
+        fi
+
+        latest=$(git -C "${path}" ls-remote --tags --refs origin \
+            | awk -F'refs/tags/' '{ print $2 }' \
+            | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' \
+            | sort -V | tail -1) || true
+        if [[ -z "${latest}" ]]; then
+            echo "  ⚠️ Could not fetch the latest release tag of ${path}, skipping"
+            failed=1
+            continue
+        fi
+
+        current=$(git -C "${path}" describe --tags --exact-match 2>/dev/null || git -C "${path}" rev-parse --short HEAD)
+        if [[ "${current}" == "${latest}" ]]; then
+            echo "  ${path}=${latest} (already up-to-date)"
+            continue
+        fi
+
+        if ! git -C "${path}" fetch --quiet origin "refs/tags/${latest}:refs/tags/${latest}" \
+            || ! git -C "${path}" checkout --quiet "${latest}"; then
+            echo "  ⚠️ Could not check out ${path} at ${latest}, skipping"
+            failed=1
+            continue
+        fi
+        echo "  ${path}: ${current} → ${latest}"
+    done < <(git config --file .gitmodules --get-regexp '^submodule\..*\.path$')
+
+    if [[ "${failed}" -ne 0 ]]; then
+        return 1
+    fi
+    echo "✅ Git submodules updated successfully to their latest release tags"
 }
 
 update_debian_packages() {
@@ -679,6 +726,7 @@ if [[ ! -f "${requirements}" ]]; then
     exit 1
 fi
 
+update_submodules                           || echo "⚠️ Git submodules update failed, continuing..."
 update_debian_image_version "${dockerfile}" || echo "⚠️ Debian image version update failed, continuing..."
 update_debian_packages "${dockerfile}"      || echo "⚠️ Debian packages update failed, continuing..."
 update_requirements "${requirements}"       || echo "⚠️ Python requirements update failed, continuing..."
