@@ -25,7 +25,7 @@
         <!-- Inherited from parent-pom, but defined here for version update testing
              (.github/scripts/update_dependency_versions.sh rewrites both) -->
         <java-release>27</java-release>
-        <maven-release>3.10.0</maven-release>
+        <maven-release>3.10.2</maven-release>
 
         <!-- Linter path overrides. parent-pom builds these from ${project.basedir}, which is correct for this root POM
              but resolves to the module's own directory when inherited - so tracker-profiles-screenshots/pom.xml

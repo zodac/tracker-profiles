@@ -40,8 +40,8 @@ ESLINT_NODE_IMAGE="node:26.13.0-alpine"
 HADOLINT_DOCKER_IMAGE="hadolint/hadolint:v2.15.1-alpine"
 JAVA_BUILD_IMAGE="local/tracker-profiles-builder:latest"
 JDK_DOCKER_IMAGE="eclipse-temurin:27_35-jdk"
-MARKDOWNLINT_DOCKER_IMAGE="davidanson/markdownlint-cli2:v0.24.0"
-MAVEN_DOCKER_IMAGE="maven:3.10.0"
+MARKDOWNLINT_DOCKER_IMAGE="davidanson/markdownlint-cli2:v0.24.2"
+MAVEN_DOCKER_IMAGE="maven:3.10.2"
 RUFF_DOCKER_IMAGE="ghcr.io/astral-sh/ruff:0.17.6"
 
 VALID_STEPS=("docker" "java" "javascript" "markdown" "python")

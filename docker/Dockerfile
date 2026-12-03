@@ -7,7 +7,7 @@ FROM eclipse-temurin:27_35-jdk AS jdk_builder
 # BEGIN UBUNTU PACKAGES
 RUN apt-get update && \
     apt-get install -yqq --no-install-recommends \
-        binutils="2.46-3ubuntu2" \
+        binutils="2.46-3ubuntu2.1" \
     && \
     apt-get autoremove && \
     apt-get clean && \
@@ -23,7 +23,7 @@ RUN jlink --compress=zip-9 \
     { find /opt/jdk/bin -type f -exec strip -p --strip-unneeded {} \; || true; }
 
 # Stage 2: Build the Java artefact
-FROM maven:3.10.0 AS maven_base
+FROM maven:3.10.2 AS maven_base
 FROM eclipse-temurin:27_35-jdk AS java_app_builder
 
 # Extract Maven binary and libraries from official Maven image
@@ -106,7 +106,7 @@ RUN SECRET_KEY=appcds-training-secret \
 
 # Python virtual environment with zendriver, for the Cloudflare solver (see python/cloudflare_check.py)
 # Built on the same base image as the runtime, so the virtual environment's interpreter link matches the runtime's python3
-FROM debian:13.7-slim AS python_builder
+FROM debian:13.8-slim AS python_builder
 # Install required applications using 'tracker-profiles/.github/scripts/update_dependency_versions.sh'
 # - python3 (Python interpreter, matching the runtime's)
 # - python3-venv (virtual environment for zendriver)
@@ -129,7 +129,7 @@ RUN python3 -m venv /app/python/venv && \
     /app/python/venv/bin/python -m compileall -q /app/python
 
 # Runtime
-FROM debian:13.7-slim AS runtime
+FROM debian:13.8-slim AS runtime
 # Set the working directory
 WORKDIR /app
 
@@ -163,8 +163,8 @@ ENV NO_AT_BRIDGE=1
 RUN apt-get update && \
     apt-get install -yqq --no-install-recommends \
         ca-certificates="20250419+deb13u1" \
-        chromium="156.0.8078.79-1~deb13u1" \
-        chromium-driver="156.0.8078.79-1~deb13u1" \
+        chromium="156.0.8078.114-1~deb13u1" \
+        chromium-driver="156.0.8078.114-1~deb13u1" \
         fonts-arphic-ukai="0.2.20080216.2-5" \
         fonts-ipafont="00303-23" \
         python3="3.13.5-1" \

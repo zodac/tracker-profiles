@@ -20,7 +20,7 @@ ARG BASE_IMAGE
 #   JDK   - self-contained under /opt/java/openjdk, portable onto glibc Debian.
 #   Maven - pure Java + shell under /usr/share/maven; the image's own JDK is unused.
 FROM eclipse-temurin:27_35-jdk AS jdk
-FROM maven:3.10.0-eclipse-temurin-27 AS maven
+FROM maven:3.10.2-eclipse-temurin-27 AS maven
 
 # ── Runtime: the shared base + this project's toolchains ──────────────────────
 FROM ${BASE_IMAGE}
@@ -36,7 +36,7 @@ COPY --from=maven /usr/share/maven  /opt/maven
 # BEGIN DEBIAN PACKAGES
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked --mount=type=cache,target=/var/lib/apt,sharing=locked \
     apt-get update && apt-get install -yqq --no-install-recommends \
-        chromium="156.0.8078.79-1~deb13u1" \
+        chromium="156.0.8078.114-1~deb13u1" \
         fontconfig="2.15.0-2.3"
 # END DEBIAN PACKAGES
 

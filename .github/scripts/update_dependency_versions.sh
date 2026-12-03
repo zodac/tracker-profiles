@@ -41,7 +41,7 @@
 
 set -euo pipefail
 
-DEBIAN_DOCKER_IMAGE_VERSION="13.7"
+DEBIAN_DOCKER_IMAGE_VERSION="13.8"
 
 # The sandbox image's project layer, and the ai-sandbox submodule whose update-versions bumps its Debian packages
 SANDBOX_DOCKERFILE="./ai-sandbox-configuration/Dockerfile"

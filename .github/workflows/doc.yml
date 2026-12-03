@@ -28,7 +28,7 @@ jobs:
         with:
           submodules: true # code-quality-config: holds the shared markdownlint config
 
-      - uses: DavidAnson/markdownlint-cli2-action@v25.0.0
+      - uses: DavidAnson/markdownlint-cli2-action@v25.1.0
         with:
           config: 'code-quality-config/markdown/.markdownlint.json'
           globs: '**/*.md,!RELEASE_NOTES.md,!ai-sandbox/**,!code-quality-config/**'
