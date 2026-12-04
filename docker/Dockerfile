@@ -163,8 +163,8 @@ ENV NO_AT_BRIDGE=1
 RUN apt-get update && \
     apt-get install -yqq --no-install-recommends \
         ca-certificates="20250419+deb13u1" \
-        chromium="156.0.8078.114-1~deb13u1" \
-        chromium-driver="156.0.8078.114-1~deb13u1" \
+        chromium="156.0.8078.129-1~deb13u1" \
+        chromium-driver="156.0.8078.129-1~deb13u1" \
         fonts-arphic-ukai="0.2.20080216.2-5" \
         fonts-ipafont="00303-23" \
         python3="3.13.5-1" \

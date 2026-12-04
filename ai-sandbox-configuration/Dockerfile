@@ -36,7 +36,7 @@ COPY --from=maven /usr/share/maven  /opt/maven
 # BEGIN DEBIAN PACKAGES
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked --mount=type=cache,target=/var/lib/apt,sharing=locked \
     apt-get update && apt-get install -yqq --no-install-recommends \
-        chromium="156.0.8078.114-1~deb13u1" \
+        chromium="156.0.8078.129-1~deb13u1" \
         fontconfig="2.15.0-2.3"
 # END DEBIAN PACKAGES
 
