@@ -120,7 +120,7 @@ compose file.
 
 ## Trackers
 
-There are currently **147** supported trackers listed below. The available trackers come in the following types:
+There are currently **146** supported trackers listed below. The available trackers come in the following types:
 
 - Headless: Run in the background, with no input needed from you
 - Manual: Need your input to log in (a Captcha, 2FA, etc.), which you give in the tracker's browser, shown in the web UI

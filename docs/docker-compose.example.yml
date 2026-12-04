@@ -6,7 +6,7 @@ networks:
 services:
 
   tracker-profiles:
-    image: zodac/tracker-profiles:13.0.1
+    image: zodac/tracker-profiles:14.0.0
     container_name: tracker-profiles
     hostname: tracker-profiles
     cap_drop:
