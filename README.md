@@ -271,7 +271,6 @@ The following trackers do not require a UI, and can be run in the background:
 |-------------------------------------------------|
 | [Ultrabits](https://ultrabits.org/)             |
 | [Unwalled](https://unwalled.cc/)                |
-| [UploadCX](https://upload.cx/)                  |
 | [VietMediaF](https://tracker.vietmediaf.store/) |
 | [XSpeeds](https://www.xspeeds.eu/)              |
 | [XWT-Classics](https://xwt-classics.net/)       |
