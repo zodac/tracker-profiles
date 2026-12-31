@@ -27,6 +27,15 @@ jobs:
           fetch-depth: 0
           submodules: true # code-quality-config: holds the shared linter configs used by Maven
 
+      # Before the update, as this action checks the repository out again and so undoes any change
+      - name: Set up maven
+        uses: s4u/setup-maven-action@v1.22.0
+        with:
+          checkout-fetch-depth: 0
+          java-distribution: 'temurin'
+          java-version: '27'
+          maven-version: '3.10.2'
+
       - name: Update license year
         run: |
           # Get the current and previous year dynamically
@@ -34,23 +43,14 @@ jobs:
           PREVIOUS_YEAR=$((CURRENT_YEAR - 1))
 
           # Find and replace '<free text> 2024-<previous_year>' with '<free text> 2024-<current_year>'
-          find . -type f -not -path './.git/*' -exec sed -i "s/\(2024-\)\(${PREVIOUS_YEAR}\)/\1${CURRENT_YEAR}/g" {} +
+          find . -type f -not -path './.git/*' -not -path './ai-sandbox/*' -not -path './code-quality-config/*' -exec sed -i "s/\(2024-\)\(${PREVIOUS_YEAR}\)/\1${CURRENT_YEAR}/g" {} +
 
           if [ -z "$(git status --porcelain)" ]; then
             echo "No changes to commit"
-            echo "has_changes=false" >> $GITHUB_ENV
+            echo "has_changes=false" >> "${GITHUB_ENV}"
           else
-            echo "has_changes=true" >> $GITHUB_ENV
+            echo "has_changes=true" >> "${GITHUB_ENV}"
           fi
-
-      - name: Set up maven
-        uses: s4u/setup-maven-action@v1.22.0
-        if: env.has_changes == 'true'
-        with:
-          checkout-fetch-depth: 0
-          java-distribution: 'temurin'
-          java-version: '27'
-          maven-version: '3.10.2'
 
       - name: Run linters and unit/integration tests
         id: application_tests

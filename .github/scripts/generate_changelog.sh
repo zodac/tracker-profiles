@@ -29,7 +29,7 @@
 
 set -euo pipefail
 
-GIT_REPO_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+GIT_REPO_URL="${GITHUB_SERVER_URL:?}/${GITHUB_REPOSITORY:?}"
 
 # Get commit messages with commit hash and raw message separated
 previous_git_tag="${1}"
@@ -41,10 +41,10 @@ commit_message=""
 
 # Process commits and categorise them
 while IFS= read -r line; do
-    if [[ "$line" == "---END---" ]]; then
+    if [[ "${line}" == "---END---" ]]; then
         # Process the full commit message line by line
         while IFS= read -r msg_line; do
-            if [[ "$msg_line" =~ ^\[([A-Za-z0-9_.-]+)\]\ (.+) ]]; then
+            if [[ "${msg_line}" =~ ^\[([A-Za-z0-9_.-]+)\]\ (.+) ]]; then
                 category="${BASH_REMATCH[1]}"
                 message="${BASH_REMATCH[2]}"
                 categories["${category}"]+="- [[${commit_hash}](${GIT_REPO_URL}/commit/${commit_hash})] ${message}"$'\n'
@@ -74,7 +74,7 @@ changelog_content=$(mktemp)
             norm_cat=$(echo "${cat}" | tr '[:upper:]' '[:lower:]')
             if [[ "${norm_cat}" == "${key}" ]]; then
                 echo "**[${cat}]**"
-                echo "${categories[$cat]}"
+                echo "${categories[${cat}]}"
                 echo ""
                 printed["${cat}"]=1
             fi
@@ -89,12 +89,12 @@ changelog_content=$(mktemp)
         fi
     done
 
-    if [ ${#other_cats[@]} -gt 0 ]; then
+    if [[ ${#other_cats[@]} -gt 0 ]]; then
         echo "*Trackers:*"
-        IFS=$'\n' && mapfile -t sorted < <(printf "%s\n" "${other_cats[@]}" | sort) && unset IFS
+        IFS=$'\n' && mapfile -t sorted < <(printf "%s\n" "${other_cats[@]}" | sort || true) && unset IFS
         for cat in "${sorted[@]}"; do
             echo "**[${cat}]**"
-            echo "${categories[$cat]}"
+            echo "${categories[${cat}]}"
             echo ""
         done
     fi
@@ -105,4 +105,4 @@ changelog_content=$(mktemp)
     echo "changelog_content<<EOF"
     cat "${changelog_content}"
     echo "EOF"
-} >>"${GITHUB_ENV}"
+} >>"${GITHUB_ENV:?}"

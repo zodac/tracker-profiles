@@ -10,7 +10,7 @@ PREV_TAG="${2:?PREV_TAG argument is required}"
     echo "body<<EOF"
 
     # Prepend RELEASE_NOTES.md if present and non-empty
-    if [ -s RELEASE_NOTES.md ]; then
+    if [[ -s RELEASE_NOTES.md ]]; then
         echo "Including RELEASE_NOTES.md content" >&2
         cat RELEASE_NOTES.md
         echo
@@ -28,4 +28,4 @@ ${CHANGELOG_CONTENT}
 EOF2
 
     echo "EOF"
-} >>"${GITHUB_OUTPUT}"
+} >>"${GITHUB_OUTPUT:?}"

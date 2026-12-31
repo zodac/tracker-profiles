@@ -6,8 +6,8 @@
 # ai-sandbox/sandbox.sh with this directory as the build context.
 #
 # Adds JDK 27, Maven, and Chromium with its OS libraries for headless Selenium testing. The pins
-# are maintained by .github/scripts/update_dependency_versions.sh, which matches the two `AS jdk`
-# / `AS maven` stage lines below and the BEGIN/END DEBIAN PACKAGES block, so keep their shape.
+# are maintained by .github/scripts/update_dependency_versions.sh, which matches the images of the two
+# source stages below and the BEGIN/END DEBIAN PACKAGES block, so keep their shape.
 #
 # Layer order: the toolchain COPYs first (rarely move, and a change re-copies everything below),
 # then the ENV block, and the most volatile apt pins last.

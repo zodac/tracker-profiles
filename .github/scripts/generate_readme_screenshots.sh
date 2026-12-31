@@ -63,7 +63,8 @@ docker run --detach --name "${container_name}" \
 
 for _ in $(seq 90); do
     curl --silent --fail "${url}/api/settings" > /dev/null && break
-    if [[ "$(docker inspect --format '{{.State.Running}}' "${container_name}")" != "true" ]]; then
+    running="$(docker inspect --format '{{.State.Running}}' "${container_name}")"
+    if [[ "${running}" != "true" ]]; then
         docker logs "${container_name}" | tail -30
         exit 1
     fi

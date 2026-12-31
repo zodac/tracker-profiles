@@ -6,8 +6,11 @@ This project's own linting configuration: the files that override or extend the 
 [code-quality-config](../code-quality-config) submodule, rather than replacing them. They live here, in one tracked
 directory named for the submodule they layer over, instead of as dotfiles at the repo root.
 
-Nothing here is found by convention. Each tool is pointed at its file explicitly, so a scan run by hand must do the
-same.
+The linters' files aren't found by convention. Each tool is pointed at its file explicitly, so a scan run by hand must do
+the same.
+
+`gate.conf` and `update.conf` are the settings of the shared
+[gate and updater](../code-quality-config/scripts/README.md), which do find them here.
 
 ## Tools
 

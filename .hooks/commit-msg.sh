@@ -22,7 +22,7 @@ mapfile -t dynamic_categories < <(
   grep -R -h --include='*.java' \
     -E '^@(CommonTrackerHandler|TrackerHandler)' . \
     | cut -d '"' -f2 \
-    | sort -u
+    | sort -u || true
 )
 
 # -----------------------------
@@ -32,7 +32,7 @@ mapfile -t allowed_categories < <(
   printf "%s\n" \
     "${static_categories[@]}" \
     "${dynamic_categories[@]}" \
-  | sort -u
+  | sort -u || true
 )
 
 # -----------------------------

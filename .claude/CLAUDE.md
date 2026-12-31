@@ -406,7 +406,7 @@ A handler whose login page has a Cloudflare verification check (a full-page chal
 browsers, so a Cloudflare check alone is **not** a reason to make a tracker `MANUAL`.
 
 `CloudflareSolver` does not implement the technique itself: it delegates to the [zendriver](https://github.com/cdpdriver/zendriver) Python library,
-so changes to Cloudflare are handled by updating zendriver (`python/requirements.txt`, bumped by `update_dependency_versions.sh`), not by changing
+so changes to Cloudflare are handled by updating zendriver (`python/requirements.txt`, bumped by the monthly update), not by changing
 this code. For each check it runs `python/cloudflare_check.py` (in the virtual environment `/app/python/venv`, built by the `python_builder` stage
 of `docker/Dockerfile`) with the browser's DevTools address (`goog:chromeOptions.debuggerAddress`) and the tab's target ID (the window handle).
 The script attaches zendriver to the existing browser, detects the challenge (`cf_is_interactive_challenge_present`), passes it (`verify_cf`), and
@@ -421,7 +421,7 @@ The challenge must never be inspected with JavaScript executed in the page (`dri
 `chromedriver` binary (and fails the build if it cannot find it). Public Cloudflare demo pages pass without it, so always verify changes against
 real tracker login pages.
 
-`python/` is linted with ruff (`code-quality-config/python/ruff.toml`), by the `python` step of `lint_and_tests.sh` and the `python-lint` job of
+`python/` is linted with ruff (`code-quality-config/python/ruff.toml`), by the `python` step of `lint_and_tests.sh` and the `lint` job of
 `publish.yml`, which must pass before the Docker image is published. The root filesystem of the container is read-only, so the image precompiles
 the bytecode and sets `PYTHONDONTWRITEBYTECODE=1`.
 

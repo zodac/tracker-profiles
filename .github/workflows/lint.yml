@@ -1,0 +1,34 @@
+name: Lint
+
+on:
+  # Publish calls this for every push that it releases, so only the other pushes are left to do here
+  push:
+    branches: [ master ]
+    paths-ignore:
+      - 'code-quality-config'
+      - 'code-quality-config-overrides/**'
+      - 'docker/**'
+      - 'python/**'
+      - 'tracker-profiles-screenshots/**'
+      - 'pom.xml'
+  workflow_call:
+  workflow_dispatch: # allows manual trigger
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          submodules: true # code-quality-config: holds the gate and the linters' rules
+
+      # All but the java step, which Publish runs with SonarQube
+      - name: Run the linters
+        run: .github/scripts/lint_and_tests.sh docker:hadolint javascript markdown python shell workflows
