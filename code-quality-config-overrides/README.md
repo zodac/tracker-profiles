@@ -9,8 +9,7 @@ directory named for the submodule they layer over, instead of as dotfiles at the
 The linters' files aren't found by convention. Each tool is pointed at its file explicitly, so a scan run by hand must do
 the same.
 
-`gate.conf` and `update.conf` are the settings of the shared
-[gate and updater](../code-quality-config/scripts/README.md), which do find them here.
+`gate.conf` has the settings of the shared [gate](../code-quality-config/scripts/README.md), which does find it here.
 
 ## Tools
 
