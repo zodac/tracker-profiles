@@ -117,7 +117,8 @@ public enum ConfigurationOption {
     private final List<String> allowedValues;
     private final String description;
     private final Scope scope;
-    private final @Nullable Range range;
+    // An enum is serialized by its name, so its fields never are
+    private final transient @Nullable Range range;
 
     ConfigurationOption(final Group group, final String label, final String defaultValue, final OptionType type,
         final List<String> allowedValues, final String description, final Scope scope) {
