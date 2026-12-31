@@ -17,8 +17,6 @@
 
 package net.zodac.tracker.framework.config;
 
-import java.io.Serial;
-import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -314,10 +312,7 @@ public enum ConfigurationOption {
      * @param minimum the smallest valid value
      * @param maximum the largest valid value ({@link Integer#MAX_VALUE} if unbounded)
      */
-    public record Range(int minimum, int maximum) implements Serializable {
-
-        @Serial
-        private static final long serialVersionUID = 1L;
+    public record Range(int minimum, int maximum) {
 
         /**
          * Creates a {@link Range}.
