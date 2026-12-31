@@ -20,13 +20,13 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           submodules: true # code-quality-config: holds the shared linter configs
 
       - name: Setup Maven Action
-        uses: s4u/setup-maven-action@v1.24.0
+        uses: s4u/setup-maven-action@29e36362a78c7b97abb9aa8ee8f0d04a00c3d931 # v1.24.0
         with:
           checkout-fetch-depth: 0
           java-distribution: 'temurin'
@@ -53,7 +53,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0  # Needed for pushing tags
           submodules: true # code-quality-config: holds the shared linter configs
@@ -74,7 +74,7 @@ jobs:
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
 
       - name: Setup Maven Action
-        uses: s4u/setup-maven-action@v1.24.0
+        uses: s4u/setup-maven-action@29e36362a78c7b97abb9aa8ee8f0d04a00c3d931 # v1.24.0
         with:
           checkout-fetch-depth: 0
           java-distribution: 'temurin'
@@ -88,10 +88,10 @@ jobs:
         run: mvn compile -DskipTests
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4.4.1
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Log in to Docker Hub
-        uses: docker/login-action@v4.8.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -102,7 +102,7 @@ jobs:
 
       - name: Build and push Docker image
         id: docker_build
-        uses: docker/build-push-action@v7.4.0
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           build-args: |
             BUILD_DATE=${{ steps.build_date.outputs.date }}
@@ -163,7 +163,7 @@ jobs:
         run: git push --atomic origin "HEAD:${GITHUB_REF_NAME}" "refs/tags/${VERSION}"
 
       - name: Create GitHub Release
-        uses: ncipollo/release-action@v1.21.0
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
