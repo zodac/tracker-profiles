@@ -26,12 +26,12 @@ jobs:
           submodules: true # code-quality-config: holds the shared linter configs
 
       - name: Setup Maven Action
-        uses: s4u/setup-maven-action@v1.22.0
+        uses: s4u/setup-maven-action@v1.24.0
         with:
           checkout-fetch-depth: 0
           java-distribution: 'temurin'
           java-version: '27'
-          maven-version: '3.10.2'
+          maven-version: '3.10.3'
 
       - name: Run Java lints and tests with Maven (including SonarQube)
         env:
@@ -77,12 +77,12 @@ jobs:
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
 
       - name: Setup Maven Action
-        uses: s4u/setup-maven-action@v1.22.0
+        uses: s4u/setup-maven-action@v1.24.0
         with:
           checkout-fetch-depth: 0
           java-distribution: 'temurin'
           java-version: '27'
-          maven-version: '3.10.2'
+          maven-version: '3.10.3'
 
       - name: Set Maven version from VERSION file
         run: mvn versions:set -DnewVersion=${{ steps.version.outputs.version }} -DgenerateBackupPoms=false -DprocessAllModules

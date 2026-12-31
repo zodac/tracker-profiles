@@ -1,5 +1,5 @@
 # Stage 1: Create minimal JDK
-FROM eclipse-temurin:27_35-jdk AS jdk_builder
+FROM eclipse-temurin:27.0.1.1_4-jdk AS jdk_builder
 
 # Hardcoding the required modules instead of using $(jdeps --multi-release BASE --print-module-deps --ignore-missing-deps /tmp/tracker-profiles.jar)
 # Dependencies are unlikely to change, so this extra step is unnecessary for every build
@@ -7,7 +7,7 @@ FROM eclipse-temurin:27_35-jdk AS jdk_builder
 # BEGIN UBUNTU PACKAGES
 RUN apt-get update && \
     apt-get install -yqq --no-install-recommends \
-        binutils="2.46-3ubuntu2.1" \
+        binutils="2.46-3ubuntu2.2" \
     && \
     apt-get autoremove && \
     apt-get clean && \
@@ -23,8 +23,8 @@ RUN jlink --compress=zip-9 \
     { find /opt/jdk/bin -type f -exec strip -p --strip-unneeded {} \; || true; }
 
 # Stage 2: Build the Java artefact
-FROM maven:3.10.2 AS maven_base
-FROM eclipse-temurin:27_35-jdk AS java_app_builder
+FROM maven:3.10.3 AS maven_base
+FROM eclipse-temurin:27.0.1.1_4-jdk AS java_app_builder
 
 # Extract Maven binary and libraries from official Maven image
 COPY --from=maven_base /usr/share/maven /usr/share/maven
@@ -53,7 +53,7 @@ RUN jar xf /app/tracker-profiles-screenshots/target/tracker-profiles-screenshots
 WORKDIR /app
 
 # Stage 3: Generate static AppCDS archive to reduce startup time and memory footprint
-FROM eclipse-temurin:27_35-jdk AS appcds_builder
+FROM eclipse-temurin:27.0.1.1_4-jdk AS appcds_builder
 WORKDIR /app
 
 COPY --from=jdk_builder /opt/jdk /opt/jdk
@@ -163,8 +163,8 @@ ENV NO_AT_BRIDGE=1
 RUN apt-get update && \
     apt-get install -yqq --no-install-recommends \
         ca-certificates="20250419+deb13u1" \
-        chromium="156.0.8078.129-1~deb13u1" \
-        chromium-driver="156.0.8078.129-1~deb13u1" \
+        chromium="156.0.8078.159-1~deb13u1" \
+        chromium-driver="156.0.8078.159-1~deb13u1" \
         fonts-arphic-ukai="0.2.20080216.2-5" \
         fonts-ipafont="00303-23" \
         python3="3.13.5-1" \
