@@ -10,8 +10,8 @@ name: Monthly Dependency Update
 # starts publish.yml; GITHUB_TOKEN can do neither.
 on:
   schedule:
-    # Run at 02:00 on the first of the month
-    - cron: '0 2 1 * *'
+    # Run at 02:00 on the second of the month: a day after ai-sandbox and code-quality-config release their own updates
+    - cron: '0 2 2 * *'
   workflow_dispatch: # allows manual trigger
 
 permissions:
