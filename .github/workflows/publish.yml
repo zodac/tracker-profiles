@@ -76,7 +76,7 @@ jobs:
       - name: Setup Maven Action
         uses: s4u/setup-maven-action@29e36362a78c7b97abb9aa8ee8f0d04a00c3d931 # v1.24.0
         with:
-          checkout-fetch-depth: 0
+          checkout-enabled: false # Its own checkout would remove the token that the push below needs
           java-distribution: 'temurin'
           java-version: '27'
           maven-version: '3.10.3'
