@@ -13,7 +13,7 @@
 # then the ENV block, and the most volatile apt pins last.
 
 # The base image to build on - always passed by sandbox.sh.
-ARG BASE_IMAGE
+ARG BASE_IMAGE=ai-sandbox-base:unset
 
 # ── Toolchain source stages (their payload is copied into the shared base) ────
 # Each is only mined for its self-contained toolchain directory; none of their base OS reaches the image.
