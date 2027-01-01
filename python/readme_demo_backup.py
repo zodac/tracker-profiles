@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: 0BSD
-# Copyright (c) 2024-2026 zodac.net
+# Copyright (c) 2024-2027 zodac.net
 """Writes a backup of demo data, restored into an empty application before the screenshots of the web UI in the README are taken.
 
 The backup (see BackupManifest) holds made-up credentials for a few trackers (some enabled, some disabled), the result of their latest

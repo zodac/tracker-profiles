@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: 0BSD
-# Copyright (c) 2024-2026 zodac.net
+# Copyright (c) 2024-2027 zodac.net
 """Passes the Cloudflare verification check on a tab of a running browser, using zendriver.
 
 The browser is not launched here: it is the one started by the Java application (through chromedriver), and zendriver is attached to it
