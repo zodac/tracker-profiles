@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>tracker-profiles</artifactId>
-    <version>14.0.4-SNAPSHOT</version>
+    <version>14.0.5-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>[${project.artifactId}] project</name>
 
