@@ -35,6 +35,8 @@ jobs:
 
       - name: Run Java lints and tests with Maven (including SonarQube)
         env:
+          # PMD warns that its JDK may not be the one that the project is for. It is, as long as java-version above is the pom.xml's java-release
+          PMD_JAVA_DISABLE_AUX_CLASSPATH_WARNINGS: true
           SONARQUBE_HOST_URL: ${{ secrets.SONARQUBE_HOST_URL }}
           SONARQUBE_PAT: ${{ secrets.SONARQUBE_RW_PAT }}
         run: mvn clean install -Dall -Dsonarqube
