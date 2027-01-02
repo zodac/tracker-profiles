@@ -11,6 +11,6 @@ permissions:
 
 jobs:
   update:
-    uses: zodac/code-quality-config/.github/workflows/yearly_license.yml@1.12.1
+    uses: zodac/code-quality-config/.github/workflows/yearly_license.yml@1.12.2
     with:
       gate-arguments: java # The build compares every header with initial-year and the current year
